@@ -1,0 +1,16 @@
+[
+	{
+		"id": "1",
+		"marque": "1",
+		"modele": "1",
+		"annee": 1,
+		"prix_jour": 1.0
+	},
+	{
+		"id": "2",
+		"marque": "1",
+		"modele": "1",
+		"annee": 1,
+		"prix_jour": 1.0
+	}
+]
