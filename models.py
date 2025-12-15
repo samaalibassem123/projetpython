@@ -1,5 +1,5 @@
 import json
-
+import requests
 class Vehicule:
     def __init__(self, id, marque, modele, annee, prix_jour):
         self.id = id
@@ -105,13 +105,28 @@ class Main:
     def AddCarFromAPi():
         try : 
             print("\n=== Ajouter un Véhicule ===")
-            id = input("ID du véhicule : ")
-            marque = input("Marque : ")
-            modele = input("Modèle : ")
-            annee = int(input("Année : "))
-            prix_jour = float(input("Prix par jour : "))
-            car = Vehicule(id, marque, modele, annee, prix_jour)
+            
+            codevin = "1GTG6CEN0L1139305"
+
+            url = "https://car-api2.p.rapidapi.com/api/vin/"+codevin
+
+            headers = {
+                    "x-rapidapi-key": "944d5402f1msh54545807418b248p1338f1jsna2169e446879",
+                    "x-rapidapi-host": "car-api2.p.rapidapi.com"
+                }
+
+            response = requests.get(url, headers=headers)
+            data = response.json()
+            
+          
+            print(f'the car with id {codevin} is : ', 'year : ',data['year'], 'model : ',data['model'], "mark : ", data['make'])
+            prix = input("set the price the save the car : ")
+            
+            car = Vehicule(codevin, data['make'], data['model'], data['year'], prix)
             Main.Cars.append(car.to_dict())
+            print(car.__str__(), 'Saved Succefully')
+
+
         except Exception as error:
             print('\n ---- Eroor occurred = ',error)
     
